@@ -1,0 +1,225 @@
+/* Origem: Agente 4 (tema da landing, Tailwind v4) + Agente 3 (tema escuro do dashboard, em .tema-escuro). */
+@import "tailwindcss";
+
+/* Tema escuro: classe .dark no <html> (definida antes da pintura por um script no layout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Bem Fechado: creme quente, verde-esmeralda da marca e âmbar só para destaque. */
+  --background: #faf7f2;
+  --foreground: #14231d;
+  --forest: #0a4a37;
+  --forest-deep: #06301f;
+  --leaf: #0e5a43;
+  --mint: #e6f1eb;
+  --loss: #9a3412;
+  --loss-bg: #fff1e8;
+  --muted: #4a5b53;
+  --line: #e4ddd0;
+  --paper: #faf7f2;
+  --card: #ffffff;
+  --heading: #0a4a37;
+  --accent: #0e5a43;
+  --btn: #0e5a43;
+  --btn-hover: #0a4a37;
+  --track: #efe9df;
+  --amber: #f5a524;
+  --amber-soft: #fdf0d6;
+  --amber-ink: #7a4b00;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-leaf: var(--leaf);
+  --color-mint: var(--mint);
+  --color-loss: var(--loss);
+  --color-loss-bg: var(--loss-bg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-heading: var(--heading);
+  --color-accent: var(--accent);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-track: var(--track);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-ink: var(--amber-ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+.bg-forest :focus-visible,
+.bg-forest-deep :focus-visible {
+  outline-color: #fdf0d6;
+}
+
+[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.faq summary {
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .faq[open] .faq-icon {
+    transition: none;
+  }
+}
+
+/* ---------- Agente 3: tema escuro do dashboard e do login ---------- */
+.tema-escuro {
+  color-scheme: dark;
+  background-color: #09090b;
+  color: #fafafa;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.tema-escuro :focus-visible {
+  outline: none;
+}
+
+.tema-escuro select option {
+  background-color: #18181b;
+  color: #fafafa;
+}
+
+.tema-escuro input[type='search']::-webkit-search-cancel-button {
+  filter: invert(1);
+}
+
+/* ---------- Animações leves (toast e destaque de card) ---------- */
+@keyframes fz-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fz-toast-in {
+  animation: fz-toast-in 0.22s ease-out both;
+}
+
+@keyframes fz-pop {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(16 185 129 / 0);
+  }
+  35% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 3px rgb(16 185 129 / 0.5);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(16 185 129 / 0);
+  }
+}
+
+.fz-pop {
+  animation: fz-pop 0.65s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-toast-in,
+  .fz-pop {
+    animation: none;
+  }
+}
+/* ---- Tema escuro do painel e do login (somente telas com .tema-app; a landing não muda) ---- */
+html.dark:has(.tema-app),
+.dark .tema-app {
+  --background: #07140f;
+  --foreground: #e6f2ec;
+  --muted: #a9c2b6;
+  --line: #244638;
+  --paper: #07140f;
+  --card: #0e2119;
+  --mint: #0f3023;
+  --loss: #fdba74;
+  --loss-bg: #3a1f10;
+  --heading: #d6f0e2;
+  --accent: #6ee7a0;
+  --btn: #178246;
+  --btn-hover: #0f6a38;
+  --track: #0a1b14;
+  --forest-deep: #030a07;
+  color-scheme: dark;
+}
+
+.tema-app :focus-visible {
+  outline-color: var(--accent);
+}
